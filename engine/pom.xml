@@ -51,7 +51,7 @@
   <dependency>
     <groupId>org.biojava</groupId>
     <artifactId>biojava-core</artifactId>
-    <version>7.3.0</version>
+    <version>7.4.0</version>
   </dependency>
   <!-- Apache Batik Core -->
   <dependency>
@@ -80,7 +80,7 @@
   <dependency>
     <groupId>org.biojava</groupId>
     <artifactId>biojava-structure</artifactId>
-    <version>7.3.0</version>
+    <version>7.4.0</version>
   </dependency>
   <dependency>
     <groupId>org.springframework.boot</groupId>
