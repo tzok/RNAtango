@@ -48,6 +48,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          # rnatango-frontend is a submodule and the build copies it into the
+          # image; without this the frontend directory is empty and npm ci
+          # fails at "can't cd to rnatango-frontend".
+          submodules: recursive
       - name: Compute lowercase image name
         run: echo "IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
       - name: Set up Docker Buildx
