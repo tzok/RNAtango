@@ -16,6 +16,25 @@
 <version>1.0.1-RELEASE</version>
 <name>rnatango-engine</name>
 <description>RNAtango engine</description>
+  <repositories>
+    <!--
+      mcq4structures is not published to Maven Central; JitPack builds it from
+      the tags of https://github.com/tzok/mcq4structures.
+
+      Central must stay listed before JitPack: JitPack answers HTTP 200 with an
+      empty body for artifacts it does not host, so if it is consulted first
+      Maven caches 0-byte jars for ordinary Central dependencies and javac
+      fails with "zip END header not found".
+    -->
+    <repository>
+      <id>central</id>
+      <url>https://repo1.maven.org/maven2</url>
+    </repository>
+    <repository>
+      <id>jitpack.io</id>
+      <url>https://jitpack.io</url>
+    </repository>
+  </repositories>
   <properties>
     <start.class>pl.poznan.put.rnatangoengine.RnatangoEngineApplication</start.class>
     <java.version>17</java.version>
@@ -114,14 +133,14 @@
     <artifactId>spring-rabbit</artifactId>
   </dependency> 
   <dependency>
-    <groupId>pl.poznan.put</groupId>
+    <groupId>com.github.tzok.mcq4structures</groupId>
     <artifactId>mcq-core</artifactId>
-    <version>1.8.5</version>
+    <version>1.8.7</version>
   </dependency>
   <dependency>
-    <groupId>pl.poznan.put</groupId>
+    <groupId>com.github.tzok.mcq4structures</groupId>
     <artifactId>mcq-clustering</artifactId>
-    <version>1.8.5</version>
+    <version>1.8.7</version>
   </dependency> 
   <dependency>
     <groupId>nl.martijndwars</groupId>
