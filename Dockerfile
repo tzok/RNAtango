@@ -6,6 +6,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /opt/rnatango
 
+# Keep resolution off Maven Central's rate-limited path (see maven-settings.xml).
+COPY maven-settings.xml /root/.m2/settings.xml
+
 # Layer 1: Python dependencies (rarely change)
 COPY requirements.txt .
 RUN pip3 install --no-cache-dir --break-system-packages -r requirements.txt
